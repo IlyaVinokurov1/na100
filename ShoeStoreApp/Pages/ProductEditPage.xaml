@@ -1,0 +1,105 @@
+﻿<Page x:Class="ShoeStoreApp.Pages.ProductEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Редактирование товара">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#7FFF00">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0">
+                    <Image Source="/Resources/logo.png" Height="50"/>
+                    <TextBlock Text="Редактирование товара" FontSize="20" FontWeight="Bold" 
+                               VerticalAlignment="Center" Margin="10,0,0,0" FontFamily="Times New Roman"/>
+                </StackPanel>
+
+                <Button Content="Назад" Width="80" Height="30" HorizontalAlignment="Right" 
+                        Margin="0,0,20,0" VerticalAlignment="Center" Background="#00FA9A" 
+                        Click="BackButton_Click" FontFamily="Times New Roman"/>
+            </Grid>
+        </Border>
+
+        <!-- Форма товара -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30" Width="500" HorizontalAlignment="Center">
+
+                <!-- ID (только для чтения) -->
+                <TextBlock Text="ID товара" FontFamily="Times New Roman" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtID" IsReadOnly="True" Background="#F0F0F0" 
+                         Height="30" Padding="5" FontFamily="Times New Roman"/>
+
+                <!-- Наименование -->
+                <TextBlock Text="Наименование*" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <TextBox x:Name="txtName" Height="30" Padding="5" FontFamily="Times New Roman"/>
+
+                <!-- Категория (выпадающий список) -->
+                <TextBlock Text="Категория*" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <ComboBox x:Name="cmbCategory" Height="30" FontFamily="Times New Roman"/>
+
+                <!-- Описание -->
+                <TextBlock Text="Описание" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <TextBox x:Name="txtDescription" Height="60" TextWrapping="Wrap" 
+                         Padding="5" FontFamily="Times New Roman"/>
+
+                <!-- Производитель (выпадающий список) -->
+                <TextBlock Text="Производитель*" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <ComboBox x:Name="cmbManufacturer" Height="30" FontFamily="Times New Roman"/>
+
+                <!-- Поставщик -->
+                <TextBlock Text="Поставщик" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <TextBox x:Name="txtSupplier" Height="30" Padding="5" FontFamily="Times New Roman"/>
+
+                <!-- Цена -->
+                <TextBlock Text="Цена*" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <TextBox x:Name="txtPrice" Height="30" Padding="5" FontFamily="Times New Roman"/>
+
+                <!-- Единица измерения -->
+                <TextBlock Text="Единица измерения" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <TextBox x:Name="txtUnit" Height="30" Padding="5" Text="шт" FontFamily="Times New Roman"/>
+
+                <!-- Количество -->
+                <TextBlock Text="Количество на складе*" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <TextBox x:Name="txtQuantity" Height="30" Padding="5" FontFamily="Times New Roman"/>
+
+                <!-- Скидка -->
+                <TextBlock Text="Скидка (%)" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <TextBox x:Name="txtDiscount" Height="30" Padding="5" Text="0" FontFamily="Times New Roman"/>
+
+                <!-- Фото -->
+                <TextBlock Text="Фото товара" FontFamily="Times New Roman" Margin="0,15,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtImagePath" Grid.Column="0" Height="30" Padding="5" 
+                             IsReadOnly="True" Background="#F0F0F0" FontFamily="Times New Roman"/>
+                    <Button x:Name="btnSelectImage" Grid.Column="1" Content="Выбрать" Width="80" 
+                            Height="30" Margin="5,0,0,0" Background="#7FFF00" 
+                            Click="SelectImage_Click" FontFamily="Times New Roman"/>
+                </Grid>
+
+                <!-- Предпросмотр фото -->
+                <Image x:Name="imgPreview" Height="150" Margin="0,10,0,0" Stretch="Uniform"/>
+
+                <!-- Сообщение об ошибке -->
+                <TextBlock x:Name="txtError" Foreground="Red" Margin="0,10,0,0" 
+                           FontFamily="Times New Roman" TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки сохранения -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Content="Сохранить" Width="100" Height="35" Margin="5"
+                    Background="#00FA9A" Click="SaveButton_Click" FontFamily="Times New Roman"/>
+            <Button Content="Удалить" x:Name="btnDelete" Width="100" Height="35" Margin="5"
+                    Background="Red" Foreground="White" Click="DeleteButton_Click" FontFamily="Times New Roman"/>
+        </StackPanel>
+    </Grid>
+</Page>

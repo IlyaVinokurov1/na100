@@ -1,0 +1,72 @@
+﻿<Page x:Class="ShoeStoreApp.Pages.OrderListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Список заказов">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#7FFF00">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0">
+                    <Image Source="/Resources/logo.png" Height="50"/>
+                    <TextBlock Text="Управление заказами" FontSize="20" FontWeight="Bold" 
+                               VerticalAlignment="Center" Margin="10,0,0,0" FontFamily="Times New Roman"/>
+                </StackPanel>
+
+                <Button Content="Назад" Width="80" Height="30" HorizontalAlignment="Right" 
+                        Margin="0,0,20,0" VerticalAlignment="Center" Background="#00FA9A" 
+                        Click="BackButton_Click" FontFamily="Times New Roman"/>
+            </Grid>
+        </Border>
+
+        <!-- Панель фильтрации -->
+        <Border Grid.Row="1" Background="#F0F0F0" Padding="10" Visibility="Collapsed" x:Name="FilterPanel">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Статус:" VerticalAlignment="Center" FontFamily="Times New Roman" Margin="0,0,10,0"/>
+                <ComboBox x:Name="cmbStatus" Grid.Column="1" Width="150" Height="30" 
+                          SelectionChanged="StatusFilterChanged" FontFamily="Times New Roman"/>
+                <Button Content="Добавить заказ" Grid.Column="2" Width="120" Height="30" Margin="10,0"
+                        Background="#00FA9A" Click="AddOrderButton_Click" FontFamily="Times New Roman"/>
+                <Button Content="Удалить" x:Name="btnDelete" Grid.Column="3" Width="80" Height="30" Margin="5,0"
+                        Background="Red" Foreground="White" Click="DeleteOrderButton_Click" FontFamily="Times New Roman"/>
+            </Grid>
+        </Border>
+
+        <!-- Таблица заказов -->
+        <DataGrid x:Name="dgOrders" Grid.Row="2" AutoGenerateColumns="False" 
+                  CanUserAddRows="False" IsReadOnly="True" Margin="10"
+                  SelectionMode="Single" MouseDoubleClick="OrderDoubleClick">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding OrderID}" Width="50"/>
+                <DataGridTextColumn Header="Номер заказа" Binding="{Binding OrderNumber}" Width="120"/>
+                <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="150"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="100"/>
+                <DataGridTextColumn Header="Адрес выдачи" Binding="{Binding PickupAddress}" Width="200"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy HH:mm}" Width="120"/>
+                <DataGridTextColumn Header="Дата выдачи" Binding="{Binding IssueDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Кнопки управления -->
+        <StackPanel x:Name="AdminButtons" Grid.Row="3" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="10" Visibility="Collapsed">
+            <Button Content="Редактировать" Width="100" Height="30" Margin="5"
+                    Background="#7FFF00" Click="EditOrderButton_Click" FontFamily="Times New Roman"/>
+        </StackPanel>
+    </Grid>
+</Page>
